@@ -1,0 +1,52 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A permissão administrativa vem de uma reivindicação segura no token.
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // O diretório guarda somente o nome público e o identificador da conta.
+    match /accountDirectory/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid', 'username', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['uid', 'username', 'updatedAt'])
+        && request.resource.data.uid == uid
+        && request.resource.data.username is string
+        && request.resource.data.username.size() >= 3
+        && request.resource.data.username.size() <= 20
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // Perfil e controles internos são privados. Perfil e pontuação só podem ser
+    // gravados pelo servidor após validar a conta e os dados recebidos.
+    match /users/{uid} {
+      allow read: if (request.auth != null && request.auth.uid == uid) || isAdmin();
+      allow write: if false;
+    }
+    // O cliente não lê nem altera diretamente os nomes reservados.
+    match /usernames/{username} {
+      allow read: if false;
+      allow write: if false;
+    }
+    // O ranking pode ser lido publicamente, mas só o servidor grava pontuações.
+    match /weeklyScores/{scoreId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /alltimeScores/{scoreId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Os limites internos e demais caminhos ficam fechados para o cliente.
+    match /scoreRateLimits/{uid} {
+      allow read, write: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
