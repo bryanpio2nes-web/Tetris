@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Ícone J3PD">
+  <!-- Padrão colorido de peças de quebra-cabeça usado dentro do número 3. -->
+  <defs>
+    <pattern id="puzzle" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 0h10v4a3 3 0 1 0 6 0V0h6v10h-4a3 3 0 1 0 0 6h4v6H12v-4a3 3 0 1 0-6 0v4H0V12h4a3 3 0 1 0 0-6H0z" fill="#18b7a0" stroke="#fff2c7" stroke-width="1"/>
+      <path d="M16 0h6v10h-4a3 3 0 1 0 0 6h4v6H12v-4a3 3 0 1 0-6 0v4H0v-6h4a3 3 0 1 0 0-6H0V0h10v4a3 3 0 1 0 6 0z" fill="#f4c542" stroke="#fff2c7" stroke-width="1"/>
+      <path d="M0 16h4a3 3 0 1 0 0 6h6v-4a3 3 0 1 1 6 0v4h6v-6h-4a3 3 0 1 1 0-6h4V0h-6v4a3 3 0 1 1-6 0V0H0v6h4a3 3 0 1 1 0 6H0z" fill="#ec6a63" stroke="#fff2c7" stroke-width="1"/>
+      <path d="M16 0v4a3 3 0 1 1-6 0V0H0v6h4a3 3 0 1 1 0 6H0v10h6v-4a3 3 0 1 1 6 0v4h10v-6h-4a3 3 0 1 1 0-6h4V0z" fill="#4389d6" stroke="#fff2c7" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <!-- Fundo do ícone e algarismo principal da marca. -->
+  <rect x="1" y="1" width="46" height="46" rx="13" fill="#260044"/>
+  <text x="24" y="39" text-anchor="middle" fill="url(#puzzle)" stroke="#fff2c7" stroke-width=".8" paint-order="stroke" font-family="Arial, sans-serif" font-size="39" font-weight="800">3</text>
+</svg>

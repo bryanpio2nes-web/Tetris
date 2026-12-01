@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" role="img" aria-labelledby="title desc">
+  <title id="title">Controles do Tetris</title>
+  <desc id="desc">Desenhos mostram as setas para mover, girar e descer as peças, e a barra de espaço para derrubar.</desc>
+  <!-- Efeito leve que dá aparência desenhada às instruções. -->
+  <defs>
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="8" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <!-- Quadro, título e ilustrações dos comandos do Tetris. -->
+  <rect width="520" height="260" rx="14" fill="#260044"/>
+  <text x="22" y="36" fill="#fff2c7" font-family="Comic Sans MS, Segoe Print, cursive" font-size="21" font-weight="700" transform="rotate(-2 22 36)">Tetris</text>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">
+    <path d="M20 56 Q23 51 31 53 L244 52 Q254 54 253 63 L254 132 Q251 143 242 142 L27 143 Q17 140 18 132 L19 64Z" stroke="#762bb0" stroke-width="2"/>
+    <path d="M270 56 Q274 52 282 53 L493 52 Q502 55 501 63 L502 132 Q500 141 491 142 L278 143 Q267 140 268 132 L269 63Z" stroke="#762bb0" stroke-width="2"/>
+    <path d="M20 157 Q23 152 31 154 L244 153 Q254 155 253 164 L254 232 Q251 243 242 242 L27 243 Q17 240 18 232 L19 164Z" stroke="#762bb0" stroke-width="2"/>
+    <path d="M270 157 Q274 153 282 154 L493 153 Q502 156 501 164 L502 232 Q500 241 491 242 L278 243 Q267 240 268 232 L269 164Z" stroke="#762bb0" stroke-width="2"/>
+    <g fill="#1688ed" stroke="#8bd4ff" stroke-width="1.5"><path d="M153 80h16v16h-16zM169 80h16v16h-16zM169 96h16v16h-16zM185 96h16v16h-16z"/></g>
+    <g fill="#ff8a00" stroke="#ffd08a" stroke-width="1.5"><path d="M371 78h16v16h-16zM387 78h16v16h-16zM387 94h16v16h-16zM387 110h16v16h-16z"/></g>
+    <g fill="#00d084" stroke="#a6ffd0" stroke-width="1.5"><path d="M91 171h16v16H91zM107 171h16v16h-16zM123 171h16v16h-16zM107 187h16v16h-16z"/></g>
+    <g fill="#00d084" stroke="#a6ffd0" stroke-width="1.5" opacity=".45"><path d="M153 217h16v16h-16zM169 217h16v16h-16zM169 233h16v16h-16z"/></g>
+    <g fill="#c77dff" stroke="#efceff" stroke-width="1.5"><path d="M405 207h16v16h-16zM421 207h16v16h-16zM421 223h16v16h-16z"/></g>
+    <path d="M34 79 Q35 75 40 76 L67 76 Q71 78 70 82 L70 106 Q68 111 64 110 L39 111 Q34 109 34 105Z M73 79 Q74 75 79 76 L106 76 Q110 78 109 82 L109 106 Q107 111 103 110 L78 111 Q73 109 73 105Z" stroke="#56b4e9" stroke-width="2.5"/>
+    <path d="m42 94 8-7 8 7m-8-7v14 M81 94h17m-7-7 8 7-8 7" stroke="#56b4e9" stroke-width="3"/>
+    <path d="M123 94q12-2 21 0" stroke="#f2e4ff" stroke-width="2.5"/><path d="m138 88 7 6-7 6" stroke="#f2e4ff" stroke-width="2.5"/>
+    <path d="m154 83 16 0 0 17 17 0 0 17 16 0" stroke="#56b4e9" stroke-width="2.5"/>
+    <path d="M283 80 Q284 76 289 77 L316 76 Q320 78 319 82 L319 106 Q317 111 313 110 L288 111 Q283 109 283 105Z" stroke="#ffd600" stroke-width="2.5"/>
+    <path d="m291 96 8-8 8 8m-8-8v15" stroke="#ffd600" stroke-width="3"/>
+    <path d="M338 104a19 19 0 1 1 18-20m-8-1 8 1-2 8" stroke="#ffd600" stroke-width="2.5"/>
+    <path d="m371 82 17 0 0 17 17 0 0 17 17 0" stroke="#ff8a00" stroke-width="2.7"/>
+    <path d="M34 180 Q35 176 40 177 L67 177 Q71 179 70 183 L70 207 Q68 212 64 211 L39 212 Q34 210 34 206Z" stroke="#00d084" stroke-width="2.5"/>
+    <path d="m42 190 8 8 8-8m-8 8v-15" stroke="#00d084" stroke-width="3"/>
+    <path d="m91 174 17 0 0 16 17 0 0 16" stroke="#00d084" stroke-width="2.7"/>
+    <path d="M132 181v28m-7-8 7 8 7-8" stroke="#00d084" stroke-width="2.7"/>
+    <path d="m153 220 17 0 0 13 17 0 0-13" stroke="#00d084" stroke-width="2.7" opacity=".55"/>
+    <path d="M283 187 Q284 182 290 183 L357 181 Q364 183 363 189 L362 207 Q360 212 354 211 L289 212 Q282 210 283 204Z" stroke="#c77dff" stroke-width="2.5"/>
+    <path d="M295 198q22-1 54 0" stroke="#c77dff" stroke-width="1.8"/>
+    <path d="M378 175v45m-7-8 7 8 7-8" stroke="#c77dff" stroke-width="2.7"/>
+    <path d="m405 219 17 0 0 13 17 0 0-13" stroke="#c77dff" stroke-width="2.8"/>
+  </g>
+  <g font-family="Comic Sans MS, Segoe Print, cursive" font-weight="700" text-anchor="middle">
+    <text x="220" y="101" fill="#56b4e9" font-size="17" transform="rotate(-4 220 101)">MOVER</text>
+    <text x="463" y="101" fill="#ffd600" font-size="17" transform="rotate(3 463 101)">GIRAR</text>
+    <text x="218" y="204" fill="#00d084" font-size="16" transform="rotate(-3 218 204)">DESCER</text>
+    <text x="465" y="194" fill="#d7a7ff" font-size="14" transform="rotate(2 465 194)">QUEDA</text>
+    <text x="465" y="211" fill="#d7a7ff" font-size="14" transform="rotate(2 465 211)">TOTAL</text>
+    <text x="323" y="202" fill="#d7a7ff" font-size="12">ESPAÇO</text>
+  </g>
+</svg>

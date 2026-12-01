@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
+  <title id="title">Como jogar Memória</title>
+  <desc id="desc">Vire uma carta, encontre duas formas iguais e complete todos os pares para fazer mais pontos.</desc>
+  <!-- Fundo e título da instrução ilustrada. -->
+  <rect x="1" y="1" width="758" height="218" rx="14" fill="#f3f6fa" stroke="#e1e8f0" stroke-width="2"/>
+  <text x="22" y="31" fill="#354b68" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5">COMO JOGAR</text>
+  <text x="22" y="56" fill="#263445" font-family="Arial,sans-serif" font-size="21" font-weight="700">Jogo da Memória</text>
+  <!-- Três passos visuais: virar uma carta, achar o par e completar o jogo. -->
+  <g font-family="Arial,sans-serif">
+    <rect x="18" y="70" width="232" height="132" rx="10" fill="#fff" stroke="#e1e8f0"/>
+    <circle cx="42" cy="95" r="13" fill="#1688ed"/><text x="42" y="100" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">1</text>
+    <text x="63" y="100" fill="#263445" font-size="16" font-weight="700">Vire uma carta</text>
+    <text x="32" y="126" fill="#68788c" font-size="13">Clique ou toque para</text><text x="32" y="143" fill="#68788c" font-size="13">revelar a forma.</text>
+    <rect x="177" y="122" width="42" height="42" rx="7" fill="#055b36" stroke="#034327" stroke-width="3"/>
+    <path d="M198 132 208 143 198 154 188 143Z" fill="#002e1b"/>
+
+    <rect x="264" y="70" width="232" height="132" rx="10" fill="#fff" stroke="#e1e8f0"/>
+    <circle cx="288" cy="95" r="13" fill="#00a873"/><text x="288" y="100" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">2</text>
+    <text x="309" y="100" fill="#263445" font-size="16" font-weight="700">Encontre o par</text>
+    <text x="278" y="126" fill="#68788c" font-size="13">Vire outra carta e procure</text><text x="278" y="143" fill="#68788c" font-size="13">a mesma forma.</text>
+    <rect x="420" y="122" width="31" height="38" rx="5" fill="#ffd600" stroke="#917400" stroke-width="2"/>
+    <path d="m435.5 128 3.6 7.2 8 .9-5.9 5.4 1.5 7.9-7.2-3.9-7.1 3.9 1.4-7.9-5.9-5.4 8.1-.9Z" fill="#917400"/>
+    <rect x="458" y="122" width="31" height="38" rx="5" fill="#ffd600" stroke="#917400" stroke-width="2"/>
+    <path d="m473.5 128 3.6 7.2 8 .9-5.9 5.4 1.5 7.9-7.2-3.9-7.1 3.9 1.4-7.9-5.9-5.4 8.1-.9Z" fill="#917400"/>
+
+    <rect x="510" y="70" width="232" height="132" rx="10" fill="#fff" stroke="#e1e8f0"/>
+    <circle cx="534" cy="95" r="13" fill="#ff3b5c"/><text x="534" y="100" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">3</text>
+    <text x="555" y="100" fill="#263445" font-size="16" font-weight="700">Complete os pares</text>
+    <text x="524" y="126" fill="#68788c" font-size="13">Menos tentativas e tempo</text><text x="524" y="143" fill="#68788c" font-size="13">podem render mais pontos.</text>
+    <circle cx="696" cy="143" r="19" fill="#00d084"/><path d="m687 143 6 6 12-13" fill="none" stroke="#064d36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
