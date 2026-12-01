@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jogue Tetris no J3PD, com controles adaptáveis e recursos de acessibilidade.">
+  <link rel="canonical" href="https://j3pd.web.app/tetris/tetris.html">
+  <title>Tetris acessível — J3PD</title>
+  <link rel="icon" href="../img/j3pd-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=reserved-area-fix-20261130">
+</head>
+<body class="tetris-page sidebar-collapsed" data-game="tetris">
+  <!-- Alterna o tema de cores da página. -->
+  <button class="theme-button" type="button" aria-label="Ativar modo noturno" title="Trocar tema">☾</button>
+  <!-- Navegação entre o início, a conta e os outros jogos. -->
+  <nav class="sidebar" aria-label="Menu lateral">
+    <button class="side-button sidebar-toggle" id="sidebarToggle" type="button" aria-label="Expandir menu lateral" aria-expanded="false" aria-controls="sidebarLinks" title="Expandir menu lateral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="sidebar-links" id="sidebarLinks">
+      <a class="side-button" href="../index.html" aria-label="Voltar para a página inicial" title="Início">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+      </a>
+      <button class="side-button" id="profileButton" type="button" aria-label="Minha conta" title="Minha conta">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      </button>
+      <details class="game-switcher">
+        <summary class="side-button" aria-label="Trocar de jogo" title="Trocar de jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 2.8l1 3.3A2.5 2.5 0 0 1 17.7 17l-2-1.8H8.3L6.3 17a2.5 2.5 0 0 1-4.1-2.9l1-3.3A4 4 0 0 1 7 8Z"/><path d="M7 10.5v4m-2-2h4m7 0h.01m3 2h.01"/></svg></summary>
+        <div class="game-picker" aria-label="Escolher outro jogo"><span class="game-picker-title">Trocar de jogo</span><a href="tetris.html" aria-current="page"><span class="picker-icon picker-tetris" aria-hidden="true"><span class="picker-symbol picker-tetris-symbol"></span></span>Tetris</a><a href="../jogo-da-memoria/memoria.html"><span class="picker-icon picker-memory" aria-hidden="true"><span class="picker-symbol picker-memory-symbol"></span></span>Memória</a><a href="../sequencia/sequencia.html"><span class="picker-icon picker-sequence" aria-hidden="true"><span class="picker-symbol picker-sequence-symbol"></span></span>Sequência</a></div>
+      </details>
+      <a class="side-button sidebar-admin" id="sidebarAdminLink" href="../admin.html" aria-label="Painel de administração" title="Administração" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></a>
+    </div>
+  </nav>
+  <button id="pauseButton" class="pause-button" type="button" aria-label="Pausar partida" aria-pressed="false" hidden>⏸ Pausar</button>
+  <!-- O placar aparece à esquerda sem participar do alinhamento do tabuleiro. -->
+  <details class="game-ranking" id="gameRanking">
+    <summary>Ranking</summary>
+    <aside class="ranking-panel" aria-label="Ranking">
+      <h2>Ranking</h2>
+      <div class="ranking-controls">
+        <select id="rankingGame" aria-label="Jogo do ranking"><option value="tetris">Tetris</option><option value="memory">Memória</option><option value="sequence">Sequência</option></select>
+        <select id="rankingPeriod" aria-label="Período do ranking"><option value="weekly">Top 5 da semana</option><option value="alltime">Top 10 geral</option></select>
+      </div>
+      <ol class="rank-list" id="rankingList"><li>Carregando ranking…</li></ol>
+      <p class="message" id="rankingMessage"></p>
+      <p class="local-ranking-note">Servidor não implementado. As pontuações ficam salvas somente neste navegador.</p>
+    </aside>
+  </details>
+  <div class="game-page-shell">
+  <main class="main-container">
+    <h1>Tetris</h1>
+    <!-- Tabuleiro, instruções iniciais, controles e prévia da próxima peça. -->
+    <div class="game-layout">
+      <section class="board-panel" aria-label="Jogo">
+        <div class="game-container">
+          <canvas id="tetrisCanvas" aria-label="Tabuleiro do Tetris"></canvas>
+          <div id="tetrisIntro" class="tetris-intro" role="dialog" aria-labelledby="tetrisIntroTitle" aria-describedby="tetrisIntroDescription">
+            <div class="tetris-intro-content">
+              <h2 id="tetrisIntroTitle">Como jogar</h2>
+              <p id="tetrisIntroDescription">Encaixe as peças e complete linhas para marcar pontos.</p>
+              <div class="tetris-piece-list" aria-label="Peças do Tetris">
+                <div class="tetris-piece"><svg viewBox="0 0 56 28" aria-label="Peça reta"><path d="M2 2h12v12H2zM16 2h12v12H16zM30 2h12v12H30zM44 2h12v12H44z" fill="var(--piece-i, #00d9ff)"/></svg></div>
+                <div class="tetris-piece"><svg viewBox="0 0 42 42" aria-label="Peça J"><path d="M2 2h12v12H2zM16 2h12v12H16zM30 2h12v12H30zM2 16h12v12H2z" fill="var(--piece-j, #2962ff)"/></svg></div>
+                <div class="tetris-piece"><svg viewBox="0 0 42 42" aria-label="Peça L"><path d="M2 2h12v12H2zM16 2h12v12H16zM30 2h12v12H30zM30 16h12v12H30z" fill="var(--piece-l, #ff8a00)"/></svg></div>
+                <div class="tetris-piece"><svg viewBox="0 0 28 28" aria-label="Peça quadrada"><path d="M2 2h12v12H2zM16 2h12v12H16zM2 16h12v12H2zM16 16h12v12H16z" fill="var(--piece-o, #ffd600)"/></svg></div>
+                <div class="tetris-piece"><svg viewBox="0 0 42 42" aria-label="Peça S"><path d="M16 2h12v12H16zM30 2h12v12H30zM2 16h12v12H2zM16 16h12v12H16z" fill="var(--piece-s, #00d084)"/></svg></div>
+                <div class="tetris-piece"><svg viewBox="0 0 42 42" aria-label="Peça Z"><path d="M2 2h12v12H2zM16 2h12v12H16zM16 16h12v12H16zM30 16h12v12H30z" fill="var(--piece-z, #ff3b5c)"/></svg></div>
+                <div class="tetris-piece"><svg viewBox="0 0 42 42" aria-label="Peça T"><path d="M2 2h12v12H2zM16 2h12v12H16zM30 2h12v12H30zM16 16h12v12H16z" fill="var(--piece-t, #b24bff)"/></svg></div>
+              </div>
+              <div class="tetris-controls" aria-label="Controles">
+                <span class="desktop-control"><kbd>←</kbd><kbd>→</kbd> mover</span>
+                <span class="desktop-control"><kbd>↑</kbd> girar</span>
+                <span class="desktop-control"><kbd>↓</kbd> descer mais rápido</span>
+                <span class="desktop-control"><kbd>Espaço</kbd> queda instantânea</span>
+                <span class="mobile-control">Deslize para os lados para mover</span>
+                <span class="mobile-control">Toque no tabuleiro para girar</span>
+                <span class="mobile-control">Deslize para baixo para descer</span>
+              </div>
+              <button id="tetrisStart" type="button">Começar</button>
+            </div>
+          </div>
+          <div id="gameOverOverlay" class="game-over-overlay" role="dialog" aria-label="Fim de jogo">
+            <p>Fim de jogo</p>
+            <button id="restartButton" type="button">Reiniciar</button>
+          </div>
+        </div>
+        <div id="gameInfo">
+          <span id="score">Pontos: 0</span>
+          <span id="highScore">Maior pontuação: 0</span>
+        </div>
+        <div class="next-piece" aria-label="Próxima peça" title="Próxima peça">
+          <canvas id="nextPieceCanvas" aria-label="Prévia da próxima peça"></canvas>
+        </div>
+      </section>
+    </div>
+  </main>
+    <aside class="game-reserved-area" aria-label="Espaço reservado para anúncio"></aside>
+
+  </div>
+  <!-- Janela de conta com opções para entrar, cadastrar ou sair. -->
+  <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+    <div class="dialog-top"><h2 id="accountTitle">Minha conta</h2><form method="dialog"><button aria-label="Fechar">×</button></form></div>
+    <p id="accountStatus">Entre ou crie uma conta para guardar seus recordes.</p>
+    <div class="account-tabs" id="accountTabs" role="tablist" aria-label="Acesso à conta"><button type="button" id="loginTab" role="tab" aria-controls="loginPanel" aria-selected="true">Entrar</button><button type="button" id="registerTab" role="tab" aria-controls="registerPanel" aria-selected="false">Criar conta</button></div>
+    <section class="account-panel" id="loginPanel" role="tabpanel" aria-labelledby="loginTab"><form class="simple-form" id="loginForm"><label>E-mail<input id="loginIdentifier" type="email" autocomplete="email" required></label><label>Senha<div class="password-field"><input id="loginPassword" type="password" maxlength="128" autocomplete="current-password" required><button type="button" data-password-toggle="loginPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></label><button type="submit">Entrar</button><button type="button" id="resetPassword">Recuperar senha</button></form></section>
+    <section class="account-panel" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden><form class="simple-form" id="registerForm"><label>Nome de jogador<input id="registerName" minlength="3" maxlength="20" autocomplete="nickname" required></label><p class="form-hint">Nomes pejorativos não serão aceitos.</p><label>E-mail<input id="registerEmail" type="email" autocomplete="email" required></label><label>Senha<div class="password-field"><input id="registerPassword" type="password" minlength="12" maxlength="128" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,}" title="Use no mínimo 12 caracteres, uma letra maiúscula, um número e um caractere especial." autocomplete="new-password" required><button type="button" data-password-toggle="registerPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></label><p class="form-hint">Mínimo de 12 caracteres, uma maiúscula, um número e um símbolo.</p><button type="submit">Criar conta</button></form></section>
+    <a class="admin-link" id="adminLink" href="../admin.html" hidden>Administração</a>
+    <section class="account-panel" id="profilePanel" hidden>
+      <p class="profile-name-row"><span id="profileName"></span><button class="edit-name-button" id="editName" type="button" aria-label="Mudar nome" title="Mudar nome">✎</button></p>
+      <form class="simple-form edit-name-form" id="editNameForm" hidden><label for="newDisplayName">Novo nome de jogador<input id="newDisplayName" minlength="3" maxlength="20" autocomplete="nickname" required></label><p class="form-hint">Nomes pejorativos não serão aceitos.</p><div class="account-actions"><button type="submit">Salvar nome</button><button id="cancelEditName" type="button">Cancelar</button></div></form>
+      <div class="account-actions"><button id="signOut" type="button">Sair</button><button class="delete-account-button" id="deleteAccount" type="button">Excluir conta</button></div>
+    </section>
+    <p class="message" id="authMessage" aria-live="polite"></p>
+  </dialog>
+  <!-- Carrega preferências, sons, conta Firebase e lógica do Tetris. -->
+  <script src="../theme.js?v=memory-colors-20261130"></script>
+  <script src="../sounds.js?v=ranking-fluid-tablet-20261130"></script>
+  <script src="../sidebar.js?v=ranking-fluid-tablet-20261130"></script>
+  <script src="../account-ui.js?v=password-toggle-20261130"></script>
+  <script src="../moderation.js?v=moderation-terms-20261201"></script>
+  <script type="module" src="../firebase-client.js?v=account-directory-20261130"></script>
+  <script type="module" src="../app.js?v=account-directory-20261130"></script>
+  <script type="module" src="../account.js?v=password-toggle-20261130"></script>
+  <script src="tetris.js?v=drop-swipe-removed-20261130"></script>
+</body>
+</html>

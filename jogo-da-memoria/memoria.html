@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Jogue Memória no J3PD, um jogo simples com recursos de acessibilidade."><link rel="canonical" href="https://j3pd.web.app/jogo-da-memoria/memoria.html"><title>Jogo da Memória acessível — J3PD</title><link rel="icon" href="../img/j3pd-icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../styles.css?v=reserved-area-fix-20261130"></head>
+<body class="memory-page sidebar-collapsed" data-game="memory">
+  <!-- Tema e navegação principal do jogo. -->
+  <button class="theme-button" type="button" aria-label="Ativar modo noturno" title="Trocar tema">☾</button>
+  <nav class="sidebar" aria-label="Menu lateral">
+    <button class="side-button sidebar-toggle" id="sidebarToggle" type="button" aria-label="Expandir menu lateral" aria-expanded="false" aria-controls="sidebarLinks" title="Expandir menu lateral"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <div class="sidebar-links" id="sidebarLinks">
+    <a class="side-button" href="../index.html" aria-label="Página inicial" title="Início"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a>
+    <button class="side-button" id="profileButton" type="button" aria-label="Minha conta" title="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+    <details class="game-switcher"><summary class="side-button" aria-label="Trocar de jogo" title="Trocar de jogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 3.8 2.8l1 3.3A2.5 2.5 0 0 1 17.7 17l-2-1.8H8.3L6.3 17a2.5 2.5 0 0 1-4.1-2.9l1-3.3A4 4 0 0 1 7 8Z"/><path d="M7 10.5v4m-2-2h4m7 0h.01m3 2h.01"/></svg></summary><div class="game-picker" aria-label="Escolher outro jogo"><span class="game-picker-title">Trocar de jogo</span><a href="../tetris/tetris.html"><span class="picker-icon picker-tetris" aria-hidden="true"><span class="picker-symbol picker-tetris-symbol"></span></span>Tetris</a><a href="memoria.html" aria-current="page"><span class="picker-icon picker-memory" aria-hidden="true"><span class="picker-symbol picker-memory-symbol"></span></span>Memória</a><a href="../sequencia/sequencia.html"><span class="picker-icon picker-sequence" aria-hidden="true"><span class="picker-symbol picker-sequence-symbol"></span></span>Sequência</a></div></details>
+    <a class="side-button sidebar-admin" id="sidebarAdminLink" href="../admin.html" aria-label="Painel de administração" title="Administração" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></a>
+    </div>
+  </nav>
+  <button id="pauseButton" class="pause-button" type="button" aria-label="Pausar partida" aria-pressed="false" hidden>⏸ Pausar</button>
+  <!-- O placar fica fora do fluxo do tabuleiro para preservar sua centralização. -->
+  <details class="game-ranking" id="gameRanking">
+    <summary>Ranking</summary>
+    <aside class="ranking-panel" aria-label="Ranking">
+      <h2>Ranking</h2>
+      <div class="ranking-controls">
+        <select id="rankingGame" aria-label="Jogo do ranking"><option value="tetris">Tetris</option><option value="memory" selected>Memória</option><option value="sequence">Sequência</option></select>
+        <select id="rankingPeriod" aria-label="Período do ranking"><option value="weekly">Top 5 da semana</option><option value="alltime">Top 10 geral</option></select>
+      </div>
+      <ol class="rank-list" id="rankingList"><li>Carregando ranking…</li></ol>
+      <p class="message" id="rankingMessage"></p>
+      <p class="local-ranking-note">Servidor não implementado. As pontuações ficam salvas somente neste navegador.</p>
+    </aside>
+  </details>
+  <div class="game-page-shell">
+  <main class="main-container">
+    <h1>Memória</h1>
+    <!-- Apresenta as regras visuais antes de criar o tabuleiro. -->
+    <section id="memoryIntro" aria-label="Instruções do jogo da Memória">
+      <p class="game-status">Encontre todos os pares no menor tempo e com menos tentativas.</p>
+      <div class="memory-guide" aria-label="Como jogar">
+        <div class="memory-guide-heading"><span>COMO JOGAR</span><h2>Jogo da Memória</h2></div>
+        <div class="memory-guide-steps">
+          <article class="memory-guide-step">
+            <div class="memory-guide-copy"><h3><span class="memory-step-number memory-step-square">1</span>Vire uma carta</h3><p>Clique ou toque para revelar a forma.</p></div>
+            <span class="memory-guide-back" aria-hidden="true">◆</span>
+          </article>
+          <article class="memory-guide-step">
+            <div class="memory-guide-copy"><h3><span class="memory-step-number memory-step-star">2</span>Encontre o par</h3><p>Vire outra carta e procure a mesma forma.</p></div>
+            <span class="memory-guide-pair" aria-hidden="true"><span>★</span><span>★</span></span>
+          </article>
+          <article class="memory-guide-step">
+            <div class="memory-guide-copy"><h3><span class="memory-step-number memory-step-circle">3</span>Complete os pares</h3><p>Encontre as formas iguais. Poucas tentativas dão mais pontos.</p></div>
+            <span class="memory-guide-check" aria-hidden="true">✓</span>
+          </article>
+        </div>
+      </div>
+      <button id="memoryStart" type="button">Iniciar jogo</button>
+    </section>
+    <!-- Tabuleiro, estado e controles da partida em andamento. -->
+    <section id="memoryGame" hidden>
+      <p id="memoryStatus" class="game-status" aria-live="polite">Vire duas cartas para encontrar um par.</p>
+      <div class="game-stats"><span id="moves">Tentativas: 0</span> · <span id="timer">Tempo: 0:00</span> · <span id="memoryScore">Pontos: 0</span></div>
+      <div class="memory-board" id="memoryBoard" aria-label="Cartas do jogo da memória"></div>
+      <button id="memoryRestart" type="button">Embaralhar e jogar</button>
+    </section>
+  </main>
+    <aside class="game-reserved-area" aria-label="Espaço reservado para anúncio"></aside>
+
+  </div>
+  <!-- Janela compartilhada de acesso à conta. -->
+  <dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle">
+    <div class="dialog-top"><h2 id="accountTitle">Minha conta</h2><form method="dialog"><button aria-label="Fechar">×</button></form></div>
+    <p id="accountStatus">Entre ou crie uma conta para guardar seus recordes.</p>
+    <div class="account-tabs" id="accountTabs" role="tablist" aria-label="Acesso à conta"><button type="button" id="loginTab" role="tab" aria-controls="loginPanel" aria-selected="true">Entrar</button><button type="button" id="registerTab" role="tab" aria-controls="registerPanel" aria-selected="false">Criar conta</button></div>
+    <section class="account-panel" id="loginPanel" role="tabpanel" aria-labelledby="loginTab"><form class="simple-form" id="loginForm"><label>E-mail<input id="loginIdentifier" type="email" autocomplete="email" required></label><label>Senha<div class="password-field"><input id="loginPassword" type="password" maxlength="128" autocomplete="current-password" required><button type="button" data-password-toggle="loginPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></label><button type="submit">Entrar</button><button type="button" id="resetPassword">Recuperar senha</button></form></section>
+    <section class="account-panel" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden><form class="simple-form" id="registerForm"><label>Nome de jogador<input id="registerName" minlength="3" maxlength="20" autocomplete="nickname" required></label><p class="form-hint">Nomes pejorativos não serão aceitos.</p><label>E-mail<input id="registerEmail" type="email" autocomplete="email" required></label><label>Senha<div class="password-field"><input id="registerPassword" type="password" minlength="12" maxlength="128" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,}" title="Use no mínimo 12 caracteres, uma letra maiúscula, um número e um caractere especial." autocomplete="new-password" required><button type="button" data-password-toggle="registerPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></label><p class="form-hint">Mínimo de 12 caracteres, uma maiúscula, um número e um símbolo.</p><button type="submit">Criar conta</button></form></section>
+    <a class="admin-link" id="adminLink" href="../admin.html" hidden>Administração</a>
+    <section class="account-panel" id="profilePanel" hidden>
+      <p class="profile-name-row"><span id="profileName"></span><button class="edit-name-button" id="editName" type="button" aria-label="Mudar nome" title="Mudar nome">✎</button></p>
+      <form class="simple-form edit-name-form" id="editNameForm" hidden><label for="newDisplayName">Novo nome de jogador<input id="newDisplayName" minlength="3" maxlength="20" autocomplete="nickname" required></label><p class="form-hint">Nomes pejorativos não serão aceitos.</p><div class="account-actions"><button type="submit">Salvar nome</button><button id="cancelEditName" type="button">Cancelar</button></div></form>
+      <div class="account-actions"><button id="signOut" type="button">Sair</button><button class="delete-account-button" id="deleteAccount" type="button">Excluir conta</button></div>
+    </section>
+    <p class="message" id="authMessage" aria-live="polite"></p>
+  </dialog>
+  <!-- Carrega preferências, efeitos sonoros, conta e regras da Memória. -->
+<script src="../theme.js?v=memory-colors-20261130"></script><script src="../sounds.js?v=ranking-fluid-tablet-20261130"></script><script src="../sidebar.js?v=ranking-fluid-tablet-20261130"></script><script src="../account-ui.js?v=password-toggle-20261130"></script><script src="../moderation.js?v=moderation-terms-20261201"></script><script type="module" src="../firebase-client.js?v=account-directory-20261130"></script><script type="module" src="../app.js?v=account-directory-20261130"></script><script type="module" src="../account.js?v=password-toggle-20261130"></script><script src="memoria.js"></script>
+</body></html>
