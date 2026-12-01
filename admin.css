@@ -1,0 +1,23 @@
+/* Organiza a página de administração e centraliza seu conteúdo. */
+.admin-page { display: block; min-height: 100vh; padding: 82px 20px 30px; }
+.admin-header, .admin-main { width: min(760px, 100%); margin: 0 auto; }
+.admin-header { margin-bottom: 24px; }
+.admin-header h1 { margin: 0 0 6px; color: var(--accent); font-size: 1.75rem; }
+.admin-header p { margin: 0; color: var(--muted); }
+.admin-header > a { display: inline-block; margin-bottom: 18px; color: var(--accent); }
+.admin-main { padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.admin-list-status { color: var(--muted); }
+/* Lista de contas montada após validar a permissão administrativa. */
+.admin-account-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.admin-account-list li { padding: 10px 12px; border-radius: 6px; background: var(--page); color: var(--text); overflow-wrap: anywhere; }
+/* Lista de termos e exemplos de variações que o filtro reconhece. */
+.admin-moderation-panel { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.admin-moderation-panel h2 { margin: 0 0 8px; color: var(--accent); font-size: 1.2rem; }
+.admin-moderation-panel h3 { margin: 18px 0 8px; font-size: 1rem; }
+.admin-moderation-panel p { color: var(--muted); line-height: 1.5; }
+.admin-word-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; padding: 0; list-style: none; }
+.admin-word-list li { padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); font-size: .9rem; overflow-wrap: anywhere; }
+.admin-evasion-list { display: grid; gap: 7px; padding-left: 22px; color: var(--text); }
+.admin-evasion-list code { padding: 2px 4px; border-radius: 4px; background: var(--page); }
+/* Reduz espaços laterais em celulares. */
+@media (max-width: 520px) { .admin-page { padding: 82px 14px 24px; } .admin-main { padding: 14px; } }

@@ -1,0 +1,338 @@
+/* Cores compartilhadas e variações do tema claro e escuro. */
+:root { color-scheme: light; --page: #f3f6fa; --surface: #fff; --text: #263445; --muted: #68788c; --line: #e1e8f0; --accent: #354b68; }
+body.dark-theme { color-scheme: dark; --page: #260044; --surface: #410078; --text: #fff2c7; --muted: #e0c9f3; --line: #762bb0; --accent: #ffcc24; }
+/* Estrutura geral e posicionamento do menu lateral. */
+* { box-sizing: border-box; }
+body {
+   --board-half: min(180px, calc(25vh - 37.5px), calc(50vw - 240px));
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   min-height: 100vh;
+   margin: 0;
+   padding: 24px 88px;
+   background: var(--page);
+   color: var(--text);
+   font-family: Arial, sans-serif;
+   transition: background .2s, color .2s;
+}
+.sidebar {
+   position: fixed;
+   z-index: 6;
+   inset: 0 auto 0 0;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   gap: 14px;
+   width: 68px;
+   padding: 20px 10px;
+   background: var(--surface);
+   border-right: 1px solid var(--line);
+   transition: width .18s ease, padding .18s ease;
+}
+.sidebar-links { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.sidebar-toggle { flex: 0 0 46px; }
+body.sidebar-collapsed .sidebar { inset: 0 auto auto 0; width: 46px; height: 46px; gap: 0; padding: 0; border: 0; background: transparent; }
+body.sidebar-collapsed .sidebar-links { display: none; }
+.access-toolbar { position: fixed; z-index: 3; top: 16px; right: 72px; display: flex; gap: 5px; }
+.access-toolbar button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); cursor: pointer; }
+.access-toolbar button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+body.colorblind-mode .access-toolbar button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+.game-switcher { position: relative; z-index: 1; flex: 0 0 46px; width: 46px; height: 46px; }
+.game-switcher summary { list-style: none; }
+.game-switcher summary::-webkit-details-marker { display: none; }
+.game-switcher > summary { width: 46px; height: 46px; cursor: pointer; user-select: none; transition: background .15s, color .15s; }
+.game-switcher > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.game-switcher[open] { z-index: 7; }
+.game-switcher[open] > summary { background: var(--surface); color: var(--accent); box-shadow: 0 0 0 1px var(--line); }
+.game-picker { position: absolute; z-index: 8; top: 0; left: calc(100% + 4px); display: grid; gap: 3px; min-width: 174px; padding: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); box-shadow: 0 5px 18px #0003; }
+.game-picker-title { padding: 4px 8px 6px; color: var(--muted); font-size: .75rem; font-weight: 600; }
+.game-picker a { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 42px; padding: 6px 8px; border-radius: 6px; color: var(--text); text-align: left; text-decoration: none; cursor: pointer; }
+.game-picker a:hover, .game-picker a:focus-visible, .game-picker a[aria-current="page"] { background: var(--page); }
+.side-button[hidden] { display: none; }
+/* Menu para trocar de jogo e janela compartilhada de conta. */
+.account-dialog { width: min(410px, calc(100vw - 24px)); max-height: 90vh; padding: 20px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+.account-dialog::backdrop { background: #16002288; }
+.admin-link { display: block; margin: 10px 0; color: var(--accent); font-weight: 700; text-decoration: none; }
+.admin-link[hidden] { display: none; }
+.simple-form[hidden] { display: none; }
+/* Ranking fixo à esquerda para não alterar o espaço nem a centralização do tabuleiro. */
+.game-ranking { position: fixed; z-index: 4; top: calc(50% - 80px); left: 82px; width: auto; }
+.game-ranking > summary { display: grid; place-items: center; width: 124px; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: .95rem; font-weight: 700; cursor: pointer; list-style: none; }
+.game-ranking > summary::-webkit-details-marker { display: none; }
+.game-ranking[open] { width: 300px; }
+.game-ranking .ranking-panel { min-height: 320px; max-height: calc(100vh - 32px); overflow: auto; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); box-shadow: 0 5px 18px #0002; color: var(--text); }
+.game-ranking[open] .ranking-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 100%; }
+.game-ranking .ranking-panel h2 { margin: 0 0 16px; color: var(--accent); font-size: 1.5rem; }
+.game-ranking .ranking-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.game-ranking .ranking-controls select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); font-size: .85rem; }
+.game-ranking .rank-list { padding-left: 28px; font-size: 1.05rem; line-height: 1.65; }
+.game-ranking .rank-list li { margin: 8px 0; overflow-wrap: anywhere; }
+.local-ranking-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; }
+.dialog-top h2 { margin: 0; color: var(--accent); }
+.dialog-top button { padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--page); color: var(--text); cursor: pointer; }
+.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0 14px; padding: 4px; border-radius: 7px; background: var(--page); }
+.account-tabs button { padding: 9px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; }
+.account-tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px #0002; font-weight: 700; }
+.account-panel[hidden], .account-tabs[hidden] { display: none; }
+.profile-name-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; color: var(--text); font-weight: 700; }
+.edit-name-button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; }
+.edit-name-form { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-actions button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; }
+.account-actions .delete-account-button { border-color: #a92842; color: #a92842; }
+.account-actions button:disabled { opacity: .6; cursor: wait; }
+.edit-name-form[hidden] { display: none; }
+.simple-form { display: grid; gap: 12px; margin: 12px 0; }
+.simple-form input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); }
+.simple-form button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--page); color: var(--text); cursor: pointer; }
+.simple-form label { display: grid; gap: 5px; color: var(--muted); font-size: .875rem; }
+.simple-form button[type="submit"] { justify-self: start; min-width: 120px; background: var(--accent); color: var(--surface); font-weight: 700; }
+.password-field { display: flex; align-items: stretch; gap: 8px; }
+.password-field input { flex: 1; min-width: 0 !important; }
+.password-field button { position: relative; z-index: 1; flex: 0 0 88px; min-width: 88px; min-height: 44px; padding: 8px 10px; cursor: pointer; pointer-events: auto; touch-action: manipulation; user-select: none; }
+.form-hint { margin: -6px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.message { min-height: 18px; color: var(--muted); font-size: .8125rem; }
+.picker-icon { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; font-size: 1rem; font-weight: 700; }
+.picker-tetris { background: var(--tile-tetris-bg, #1688ed); color: var(--tile-tetris-ink, #0756a0); }
+.picker-memory { background: var(--tile-memory-bg, #00d084); color: var(--tile-memory-ink, #064d36); }
+.picker-symbol { display: block; flex: 0 0 14px; }
+.picker-tetris-symbol { width: 0; height: 0; border-right: 7px solid transparent; border-bottom: 14px solid currentColor; border-left: 7px solid transparent; }
+.picker-memory-symbol { width: 10px; height: 10px; background: currentColor; transform: rotate(45deg); }
+.picker-sequence-symbol { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--pad-red, #ef5367) 28%, #111); }
+.picker-sequence { background: var(--pad-red, #ef5367); }
+
+/* Ícones e botões da navegação lateral. */
+.side-button {
+   display: grid;
+   place-items: center;
+   width: 46px;
+   height: 46px;
+   padding: 10px;
+   color: var(--muted);
+   background: var(--page);
+   border: 0;
+   border-radius: 12px;
+   cursor: pointer;
+}
+.side-button:hover { filter: brightness(.92); }
+.feedback-button { display: none !important; }
+.side-button svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* Área principal e elementos comuns aos três jogos. */
+.game-page-shell { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(calc(100vh - 48px), auto) auto; justify-items: center; width: 100%; }
+.game-page-shell > .main-container { grid-column: 1; grid-row: 1; align-self: center; width: min(500px, 100%); margin: 0 auto; }
+.game-reserved-area { position: absolute; top: 50%; right: -76px; display: grid; place-items: center; transform: translateY(-50%); width: 160px; height: min(600px, calc(100vh - 140px)); padding: 8px; border: 1px dashed #ffffffb5; border-radius: 3px; background: #eaf1f278; backdrop-filter: blur(12px); box-shadow: 0 8px 24px #0002; color: #586b70; font-size: .95rem; text-align: center; overflow-wrap: anywhere; }
+.game-reserved-area::after { content: "Anúncios"; position: absolute; left: 0; right: 0; bottom: -23px; color: var(--muted); font-size: .7rem; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+@media (max-width: 950px) { .game-page-shell > .main-container { left: auto; transform: none; width: min(500px, 100%); margin: 0 auto; } .game-reserved-area { display: none; } }
+@media (max-width: 760px) { .game-page-shell > .main-container { left: auto; transform: none; width: min(500px, 100%); margin: 0 auto; } }
+.main-container { position: relative; width: min(100%, 980px); text-align: center; }
+.main-container h1 { margin: 0 0 14px; color: var(--accent); font-size: 1.625rem; }
+.game-layout { display: flex; justify-content: center; }
+#restartButton, #memoryRestart, #memoryStart, #sequenceStart, #sequenceIntroStart, #tetrisStart { padding: 10px 18px; color: #fff; background: #536f91; border: 0; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+#restartButton:hover { filter: brightness(.9); }
+body.dark-theme #restartButton, body.dark-theme #memoryStart, body.dark-theme #tetrisStart, body.dark-theme #sequenceStart, body.dark-theme #sequenceIntroStart { color: #260044; background: #ffcc24; }
+.board-panel { position: relative; min-width: 0; text-align: center; }
+.game-container { display: inline-block; position: relative; overflow: hidden; border: 3px solid var(--accent); border-radius: 5px; background: #17212d; box-shadow: 0 8px 24px #26344520; }
+.pause-button { position: fixed; z-index: 5; top: 16px; left: 80px; width: 132px; min-height: 44px; padding: 8px 12px; border: 1px solid #4c5662; border-radius: 8px; background: #687482; color: #fff; font: inherit; cursor: pointer; }
+.pause-button:hover { background: #59636f; }
+.pause-button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.pause-button[hidden] { display: none; }
+.game-over-overlay { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; background: #10182070; }
+.game-over-overlay p { margin: 0; font-size: 1.5rem; font-weight: bold; text-shadow: 0 2px 5px #000; }
+.game-container.game-over canvas { filter: blur(3px) brightness(.55); }
+canvas { display: block; width: min(360px, calc(50vh - 75px), calc(100vw - 480px)); height: auto; background-color: #17212d; }
+#tetrisCanvas { touch-action: none; }
+#gameInfo { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; color: var(--accent); font-weight: bold; }
+.next-piece { position: absolute; top: 0; left: calc(100% + 12px); width: 68px; height: 68px; padding: 4px; color: var(--accent); background: var(--surface); border: 2px solid var(--accent); border-radius: 8px; }
+#nextPieceCanvas { width: 56px; height: 56px; background: transparent; }
+/* Prévia ilustrada do Tetris, com peças e comandos antes da partida. */
+.tetris-intro { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: clamp(5px, 2.5vw, 14px); color: #fff; background: #101820ed; text-align: center; }
+.tetris-intro[hidden] { display: none; }
+.tetris-intro-content { width: 100%; max-width: 340px; margin: auto; }
+.tetris-intro h2 { margin: 0 0 .4em; color: #ffcc24; font-size: clamp(.95rem, 4vw, 1.45rem); }
+.tetris-intro p { margin: 0 auto .65em; font-size: clamp(.65rem, 2.5vw, .9rem); line-height: 1.3; }
+.tetris-piece-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(2px, 1.4vw, 5px); margin: .5em 0 .65em; }
+.tetris-piece { display: grid; place-items: center; min-height: clamp(28px, 13vw, 48px); border: 1px solid #ffffff35; border-radius: 6px; background: #ffffff0d; }
+.tetris-piece svg { width: min(38px, 90%); height: clamp(22px, 9vw, 34px); overflow: visible; }
+.tetris-controls { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3px, 1.6vw, 6px); margin: .5em 0 .7em; text-align: left; }
+.tetris-controls span { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: clamp(27px, 10.5vw, 38px); padding: 3px; border: 1px solid #ffffff35; border-radius: 6px; font-size: clamp(.58rem, 2vw, .73rem); line-height: 1.15; }
+.tetris-controls .mobile-control { display: none; }
+.tetris-controls kbd { padding: 2px 4px; border: 1px solid #ffffff70; border-radius: 4px; color: #ffcc24; font: inherit; font-weight: 700; white-space: nowrap; }
+.tetris-intro #tetrisStart { min-width: clamp(100px, 42vw, 150px); padding: clamp(6px, 2.5vw, 10px) clamp(10px, 4vw, 18px); font-size: clamp(.75rem, 2.8vw, 1rem); font-weight: 700; }
+.tetris-intro #tetrisStart:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 440px) {
+   .tetris-controls { grid-template-columns: 1fr; gap: 3px; margin: 4px 0 6px; }
+   .tetris-controls span { justify-content: flex-start; min-height: 24px; padding: 2px 5px; font-size: clamp(.58rem, 2vw, .68rem); }
+}
+@media (max-height: 480px) {
+   .tetris-intro { place-items: start center; }
+   .tetris-intro h2 { margin-bottom: 3px; }
+   .tetris-intro p { margin-bottom: 4px; line-height: 1.15; }
+   .tetris-piece-list { margin: 3px 0 4px; }
+   .tetris-controls { grid-template-columns: 1fr 1fr; gap: 3px; margin: 3px 0 4px; }
+   .tetris-controls span { justify-content: center; min-height: 22px; padding: 2px; font-size: clamp(.56rem, 1.5vw, .66rem); }
+   .tetris-intro #tetrisStart { padding-top: 5px; padding-bottom: 5px; }
+}
+@media (max-width: 440px) and (max-height: 480px) {
+   .tetris-intro { overflow-x: hidden; }
+   .tetris-intro-content, .tetris-piece-list, .tetris-piece, .tetris-controls { min-width: 0; }
+   .tetris-controls { grid-template-columns: minmax(0, 1fr); }
+   .tetris-controls span { justify-content: flex-start; flex-wrap: wrap; min-width: 0; }
+}
+/* Ajusta os jogos, as instruções e os símbolos quando a opção para daltonismo está ativa. */
+body.colorblind-mode .sequence-pad { opacity: 1; }
+body.colorblind-mode .sequence-pad.lit { filter: brightness(1.9) saturate(1.25); }
+.theme-button { position: fixed; z-index: 2; top: 16px; right: 18px; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); font-size: 1.3rem; cursor: pointer; }
+.theme-button:hover { filter: brightness(.94); }
+/* Redimensiona o tabuleiro e a página para telas menores ou mais baixas. */
+@media (max-width: 760px), (max-height: 560px) {
+   body { --board-half: min(140px, calc(25vh - 45px), calc(50vw - 110px)); align-items: flex-start; padding: 76px 78px 20px; }
+   body.memory-page, body.sequence-page { padding-right: 12px; }
+   body.memory-page.sidebar-collapsed, body.sequence-page.sidebar-collapsed { padding-left: 12px; }
+   canvas { width: min(280px, max(130px, calc(50vh - 90px)), max(130px, calc(100vw - 156px))); }
+   .next-piece { top: 0; left: calc(100% + 8px); }
+   .tetris-controls .desktop-control { display: none; }
+   .tetris-controls .mobile-control { display: flex; }
+}
+@media (max-width: 760px) {
+   body.sequence-page .sequence-board { width: min(100%, clamp(260px, 72vw, 420px)); gap: clamp(8px, 2.5vw, 12px); }
+}
+
+/* Em telas menores, o ranking vira um controle expansível na margem esquerda. */
+@media (max-width: 1200px) {
+   .game-ranking { top: 96px; left: 76px; width: auto; transform: none; }
+   .game-ranking > summary { display: grid; place-items: center; width: clamp(78px, 13vw, 140px); min-height: clamp(42px, 5vw, 54px); padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font-size: clamp(.75rem, 1.1vw, .95rem); font-weight: 700; cursor: pointer; list-style: none; }
+   .game-ranking > summary::-webkit-details-marker { display: none; }
+   .game-ranking[open] { width: min(clamp(220px, 28vw, 320px), calc(100vw - 88px)); }
+   .game-ranking[open] .ranking-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 100%; min-height: 260px; max-height: 60vh; padding: 18px; }
+   .game-ranking .ranking-panel h2 { font-size: 1.25rem; }
+   .game-ranking .ranking-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+   .game-ranking .ranking-controls select { min-width: 0; min-height: 42px; padding: 8px 4px; font-size: .8rem; }
+   .game-ranking .rank-list { font-size: 1rem; }
+}
+@media (min-width: 861px) and (max-width: 950px) { .game-ranking .ranking-controls { grid-template-columns: 1fr; } }
+@media (min-width: 1060px) and (max-width: 1200px) and (min-height: 561px) {
+   .game-ranking { top: 96px; left: 76px; width: auto; transform: none; }
+   .game-ranking > summary { display: grid; }
+   .game-ranking[open] { width: min(clamp(220px, 28vw, 320px), calc(100vw - 88px)); }
+   .game-ranking[open] .ranking-panel { position: absolute; top: calc(100% + 6px); left: 0; width: 100%; min-height: 260px; max-height: 60vh; padding: 18px; }
+}
+@media (max-width: 760px), (max-height: 560px) { .game-ranking { display: none; } }
+
+/* Cartas, instruções e estados visuais do jogo da Memória. */
+/* Os jogos novos usam o mesmo tabuleiro simples do Tetris. */
+.memory-board { display: grid; grid-template-columns: repeat(4, 58px); gap: 8px; justify-content: center; margin: 12px auto; }
+.memory-guide { width: min(760px, 100%); margin: 18px auto 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); text-align: left; }
+.memory-guide-heading { margin: 0 0 12px 4px; }
+.memory-guide-heading > span { color: var(--accent); font-size: .75rem; font-weight: 700; letter-spacing: 1.2px; }
+.memory-guide-heading h2 { margin: 3px 0 0; color: var(--text); font-size: 1.3rem; }
+.memory-guide-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.memory-guide-step { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 132px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.memory-guide-copy h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--text); font-size: .95rem; }
+.memory-guide-copy p { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.memory-step-number { display: grid; place-items: center; flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%; color: #fff; }
+.memory-step-square { background: var(--memory-square, #1688ed); }
+.memory-step-star { background: var(--memory-star, #ffd600); color: #17212d; }
+.memory-step-circle { background: var(--memory-circle, #ff3b5c); }
+.memory-guide-back { display: grid; place-items: center; width: 42px; height: 42px; border: 3px solid var(--memory-back-border, #034327); border-radius: 8px; background: var(--memory-back, #055b36); color: var(--memory-back-ink, #002e1b); font-size: 1.4rem; }
+.memory-guide-pair { display: flex; gap: 4px; }
+.memory-guide-pair span { display: grid; place-items: center; width: 30px; height: 38px; border: 2px solid color-mix(in srgb, var(--memory-star, #ffd600) 55%, #17212d); border-radius: 6px; background: var(--memory-star, #ffd600); color: color-mix(in srgb, var(--memory-star, #ffd600) 30%, #17212d); font-size: 1.25rem; }
+.memory-guide-check { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid color-mix(in srgb, var(--memory-check, #00d084) 65%, #17212d); border-radius: 50%; background: var(--memory-check, #00d084); color: #17212d; font-size: 1.5rem; font-weight: 700; }
+.memory-card { display: grid; place-items: center; width: 58px; height: 58px; padding: 0; border: 3px solid var(--memory-back-border, #034327); border-radius: 7px; background: var(--memory-back, #055b36); color: var(--memory-back-ink, #002e1b); font-size: 2.5rem; line-height: 1; cursor: pointer; box-shadow: inset 0 0 0 2px var(--memory-back-border, #06623a); }
+.memory-card.revealed, .memory-card.matched { box-shadow: inset 0 0 0 2px #ffffff35; }
+.memory-card.revealed.shape-star, .memory-card.matched.shape-star { background: var(--memory-star, #ffd600); border-color: #917400; color: #917400; }
+.memory-card.revealed.shape-square, .memory-card.matched.shape-square { background: var(--memory-square, #1688ed); border-color: #0756a0; color: #0756a0; }
+.memory-card.revealed.shape-circle, .memory-card.matched.shape-circle { background: var(--memory-circle, #ff3b5c); border-color: #a51e38; color: #a51e38; }
+.memory-card.revealed.shape-triangle, .memory-card.matched.shape-triangle { background: var(--memory-triangle, #00d084); border-color: #007a4d; color: #007a4d; }
+.memory-card.revealed.shape-diamond, .memory-card.matched.shape-diamond { background: var(--memory-diamond, #ff8a00); border-color: #a84f00; color: #a84f00; }
+.memory-card.revealed.shape-moon, .memory-card.matched.shape-moon { background: var(--memory-moon, #b24bff); border-color: #6921a8; color: #6921a8; }
+.memory-card.revealed.shape-hexagon, .memory-card.matched.shape-hexagon { background: var(--memory-hexagon, #00d9ff); border-color: #007f99; color: #007f99; }
+.memory-card.revealed.shape-plus, .memory-card.matched.shape-plus { background: var(--memory-plus, #ff79b0); border-color: #a62962; color: #a62962; }
+body.colorblind-mode .memory-card.revealed, body.colorblind-mode .memory-card.matched { border-color: #17212d; color: #17212d; }
+body.colorblind-mode { --memory-back: color-mix(in srgb, var(--memory-square, #1688ed) 44%, #08131d); --memory-back-border: color-mix(in srgb, var(--memory-square, #1688ed) 72%, #08131d); --memory-back-ink: color-mix(in srgb, var(--memory-square, #1688ed) 24%, #08131d); }
+/* Botões, animações e painel de instruções do jogo de Sequência. */
+.sequence-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, clamp(216px, 46vw, 360px)); gap: clamp(8px, 2vw, 12px); justify-content: center; margin: 20px auto; }
+.sequence-pad { width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 12px; opacity: .78; cursor: pointer; transition: filter .12s, transform .12s, box-shadow .12s; }
+.sequence-pad.lit { opacity: 1; filter: brightness(1.9) saturate(1.25); transform: scale(1.07); box-shadow: 0 0 0 4px #fff, 0 0 22px 10px var(--pad-glow); }
+.pad-red { --pad-glow: var(--pad-red, #ef5367); background: var(--pad-red, #ef5367); } .pad-green { --pad-glow: var(--pad-green, #35bb82); background: var(--pad-green, #35bb82); } .pad-blue { --pad-glow: var(--pad-blue, #438ee8); background: var(--pad-blue, #438ee8); } .pad-yellow { --pad-glow: var(--pad-yellow, #e4b52e); background: var(--pad-yellow, #e4b52e); }
+.sequence-stage { position: relative; width: min(100%, 430px); margin: 0 auto; }
+.sequence-intro { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--page); box-shadow: 0 8px 24px #0002; text-align: center; }
+.sequence-intro[hidden] { display: none; }
+.sequence-intro-content { width: 100%; max-width: 340px; margin: auto; }
+.sequence-intro h2 { margin: 0 0 8px; color: var(--accent); }
+.sequence-intro-content > p { margin: 0 auto 12px; line-height: 1.45; }
+.sequence-example { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; }
+.sequence-example-dot { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid #ffffffa0; border-radius: 50%; color: #fff; font-size: 1.15rem; font-weight: 700; box-shadow: inset 0 0 0 2px #0002; }
+.sequence-example-arrow { color: var(--muted); font-size: 1.2rem; font-weight: 700; }
+.sequence-intro-content .sequence-intro-hint { margin-bottom: 14px; color: var(--muted); font-size: .9rem; }
+.sequence-intro #sequenceIntroStart { min-width: 150px; }
+.sequence-intro #sequenceIntroStart:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.game-status { min-height: 22px; color: var(--muted); }
+/* Estados de acessibilidade, mensagens e estatísticas das partidas. */
+.simple-access { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; margin-top: 15px; }
+.simple-access button { padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); cursor: pointer; }
+.large-text { font-size: 1.15em; }
+.high-contrast { --text: #fff; --muted: #fff; --line: #fff; --accent: #ffe500; }
+.game-stats { margin: 12px 0; color: var(--accent); font-weight: bold; }
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+/* Ajustes finais para manter os tabuleiros e controles confortáveis no celular. */
+@media (max-width: 520px) { .pause-button { left: 78px; width: 46px; min-width: 44px; min-height: 42px; padding: 4px; overflow: hidden; font-size: 0; } .pause-button::after { content: "Ⅱ"; font-size: 1.2rem; } .pause-button[aria-pressed="true"]::after { content: "▶"; } .memory-board { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(100%, 400px); gap: clamp(5px, 2vw, 8px); } .memory-card { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(2.25rem, 13vw, 3.5rem); } .sequence-stage { min-height: 320px; } .sequence-example { gap: clamp(4px, 2vw, 8px); margin: 8px 0; } .sequence-example-dot { width: clamp(36px, 13vw, 48px); height: clamp(36px, 13vw, 48px); } .access-toolbar { right: 67px; gap: 3px; } .access-toolbar button { padding: 4px 5px; } .access-toolbar button:last-child { width: 34px; overflow: hidden; font-size: 0; } .access-toolbar button:last-child::after { content: "◉"; font-size: 1rem; } }
+
+@media (min-width: 1060px) and (max-width: 1400px) and (min-height: 561px) {
+   body.memory-page, body.sequence-page, body.tetris-page { justify-content: center; padding: 24px 88px; }
+   body.memory-page .main-container, body.sequence-page .main-container, body.tetris-page .main-container { width: min(500px, 100%); margin-right: auto; margin-left: auto; }
+
+
+   body.memory-page .memory-guide { width: min(500px, calc(100vw - 756px), 100%); }
+   body.memory-page .memory-guide-steps { grid-template-columns: 1fr; }
+}
+
+
+@media (min-width: 761px) and (max-width: 1059px) and (min-height: 561px) {
+   body.memory-page .memory-guide { width: min(500px, 100%); }
+}
+
+@media (min-width: 1060px) and (max-width: 1400px) and (min-height: 561px) {
+   body.tetris-page canvas { width: min(360px, calc(50vh - 75px), calc(100vw - 732px)); }
+   body.sequence-page .sequence-stage { width: min(430px, 100%, calc(100vw - 756px)); }
+}
+
+@media (min-width: 1201px) and (max-width: 1400px) and (min-height: 561px) {
+   body.memory-page .memory-guide { width: min(500px, 100%); }
+}
+
+@media (max-width: 760px) { .memory-guide { width: min(500px, 100%); } .memory-guide-steps { grid-template-columns: 1fr; } .memory-guide-step { min-height: 88px; } }
+
+@media (max-width: 760px) { body.memory-page .memory-board { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(440px, calc(100vw - 32px), 100%); gap: clamp(8px, 2.4vw, 12px); } body.memory-page .memory-card { width: 100%; height: auto; aspect-ratio: 1; font-size: clamp(2.8rem, 13vw, 4.5rem); } }
+
+@media (max-height: 560px) { .game-reserved-area { display: none; } }
+
+/* Mantém anúncios e controles visíveis em telas médias sem apertar o jogo. */
+.game-reserved-area {
+  position: fixed;
+  right: clamp(12px, calc((100vw - 720px) * .25), 90px);
+  width: clamp(96px, calc((100vw - 720px) * .55), 160px);
+}
+@media (min-width: 681px) and (min-height: 461px) {
+  .game-ranking { display: block; }
+}
+@media (max-width: 680px), (max-height: 460px) {
+  .game-reserved-area { display: none; }
+  .game-ranking { display: none; }
+}
+@media (min-width: 681px) and (max-width: 1059px) and (min-height: 461px) {
+  body.memory-page .memory-guide { width: min(500px, 100%); }
+  body.memory-page .memory-board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: min(440px, calc(100vw - 360px));
+    gap: clamp(8px, 1.4vw, 12px);
+  }
+  body.memory-page .memory-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    font-size: clamp(2.5rem, 7vw, 4.25rem);
+  }
+  body.sequence-page .sequence-stage { width: min(430px, calc(100vw - 360px)); }
+}

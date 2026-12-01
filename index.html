@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="J3PD: jogos acessíveis de Tetris, Memória e Sequência, criados para oferecer uma experiência simples e inclusiva.">
+<link rel="canonical" href="https://j3pd.web.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="J3PD — Jogos acessíveis">
+<meta property="og:description" content="Jogue Tetris, Memória e Sequência em um espaço simples e inclusivo.">
+<meta property="og:url" content="https://j3pd.web.app/">
+<title>J3PD — Jogos acessíveis</title>
+<link rel="icon" href="img/j3pd-icon.svg" type="image/svg+xml">
+<style>
+/* Regras visuais específicas da página inicial e dos controles de acessibilidade. */
+* { box-sizing: border-box; }
+button, input, select { font: inherit; }
+:root { color-scheme: light; --page: #f3f6fa; --surface: #fff; --text: #263445; --muted: #68788c; --line: #e1e8f0; --accent: #354b68; }
+body.dark-theme { color-scheme: dark; --page: #260044; --surface: #410078; --text: #fff2c7; --muted: #e0c9f3; --line: #762bb0; --accent: #ffcc24; }
+body { margin: 0; min-height: 100vh; background: var(--page); color: var(--text); font: 1rem Arial, sans-serif; transition: background .2s, color .2s; }
+/* Cabeçalho, marca e apresentação dos jogos. */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 5%; background: var(--surface); box-shadow: 0 2px 12px #1c123018; }
+h1 { margin: 0; color: var(--accent); font-size: 1.875rem; }
+.home-brand { display: flex; align-items: center; gap: 9px; color: var(--accent); text-decoration: none; }
+.home-brand img { display: block; width: 38px; height: 38px; }
+main { max-width: 1000px; margin: 48px auto; padding: 0 24px; }
+.intro { margin-bottom: 36px; }
+.intro h2 { margin: 0 0 10px; font-size: 1.625rem; }
+.intro p { margin: 0; color: var(--muted); line-height: 1.6; }
+.games { display: flex; flex-wrap: wrap; gap: 22px; }
+.game-card { display: flex; width: 124px; flex-direction: column; align-items: center; gap: 10px; padding: 8px; text-align: center; text-decoration: none; color: var(--text); border-radius: 12px; transition: transform .15s; }
+.game-card:hover { transform: translateY(-4px); }
+.tile-icon { display: grid; place-items: center; width: 96px; height: 96px; background: var(--tile-tetris-bg, #1688ed); border: 4px solid var(--tile-tetris-border, #0871cf); border-radius: 14px; box-shadow: 0 5px 12px #15385c30; }
+.tile-icon::after { content: ""; width: 0; height: 0; border-right: 25px solid transparent; border-bottom: 34px solid var(--tile-tetris-ink, #0756a0); border-left: 25px solid transparent; filter: drop-shadow(0 2px 2px #064783); }
+.game-card strong { display: block; font-size: 1.25rem; }
+.admin-game-card[hidden] { display: none; }
+.admin-tile-icon { display: grid; place-items: center; width: 96px; height: 96px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--accent); }
+.admin-tile-icon svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.reserved-area { position: relative; display: grid; place-items: center; min-height: clamp(90px, 13vw, 150px); padding: 12px; border: 1px dashed #ffffffb5; border-radius: 8px; background: #eaf1f278; backdrop-filter: blur(12px); box-shadow: 0 8px 24px #0002; color: #586b70; font-size: .875rem; text-align: center; }
+.reserved-area::before { content: "Anúncio"; position: absolute; right: 6px; top: -24px; color: var(--muted); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
+.home-reserved-area { width: min(970px, calc(100% - 32px)); margin: 26px auto 16px; }
+footer { padding: 24px; text-align: center; color: var(--muted); font-size: .875rem; }
+footer a { margin-left: 10px; color: var(--accent); text-decoration: none; }
+footer a:hover, footer a:focus-visible { text-decoration: underline; }
+/* Botões da barra superior para tema, texto e perfil. */
+.theme-button { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--page); color: var(--text); font-size: 1.3rem; cursor: pointer; }
+.theme-button:hover { filter: brightness(.94); }
+.tile-memory { background: var(--tile-memory-bg, #00d084); border-color: var(--tile-memory-border, #007a4d); }
+.tile-memory::after { content: ""; width: 30px; height: 30px; border: 0; background: var(--tile-memory-ink, #064d36); transform: rotate(45deg); }
+.tile-sequence { background: var(--pad-red, #ef5367); border-color: color-mix(in srgb, var(--pad-red, #ef5367) 72%, #111); border-radius: 12px; }
+.tile-sequence::after { content: ""; width: 36px; height: 36px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--pad-red, #ef5367) 30%, #111); }
+/* Colunas da página inicial: ranking e seleção de jogos. */
+.home-layout { display: grid; grid-template-columns: 310px 1fr; gap: 28px; align-items: start; }
+.ranking-panel { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.ranking-panel h2 { margin: 0 0 16px; font-size: 1.5rem; }
+.ranking-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.ranking-controls select { min-width: 0; flex: 1; }
+.ranking-panel select { padding: 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); font-size: 1rem; }
+.rank-list { padding-left: 28px; font-size: 1.08rem; line-height: 1.65; }
+.rank-list li { margin: 7px 0; padding: 7px 9px; border-radius: 6px; background: var(--page); }
+.local-ranking-note { margin: 12px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.games-column .intro { margin-bottom: 20px; }
+.games-column .intro h2 { font-size: 1.5rem; }
+.home-header-actions, .font-controls { display: flex; align-items: center; gap: 6px; }
+.font-controls button, .colorblind-button, .profile-button { min-width: 38px; height: 38px; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; }
+.profile-button { display: grid; place-items: center; width: 42px; border-radius: 50%; }
+.profile-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.access-toolbar { display: flex; gap: 5px; align-items: center; }
+.access-toolbar button { padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--text); cursor: pointer; }
+.access-toolbar button[aria-pressed="true"] { outline: 2px solid var(--accent); }
+.colorblind-button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: 700; }
+/* Campos, mensagens e botões dos formulários de conta. */
+.simple-form { display: grid; gap: 12px; margin: 12px 0; }
+.simple-form input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); }
+.simple-form button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 5px; background: var(--page); color: var(--text); cursor: pointer; }
+.simple-form label { display: grid; gap: 5px; color: var(--muted); font-size: .875rem; }
+.simple-form button[type="submit"] { justify-self: start; min-width: 120px; background: var(--accent); color: var(--surface); font-weight: 700; }
+.password-field { display: flex; align-items: stretch; gap: 8px; }
+.password-field input { flex: 1; min-width: 0 !important; }
+.password-field button { position: relative; z-index: 1; flex: 0 0 88px; min-width: 88px; min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; pointer-events: auto; touch-action: manipulation; user-select: none; }
+.form-hint { margin: -6px 0 0; color: var(--muted); font-size: .8125rem; line-height: 1.4; }
+.message { min-height: 18px; color: var(--muted); font-size: .8125rem; }
+.account-dialog { width: min(410px, calc(100vw - 24px)); max-height: 90vh; padding: 20px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+.account-dialog::backdrop { background: #16002288; }
+.dialog-top { display: flex; justify-content: space-between; align-items: center; }
+.dialog-top h2 { margin: 0; }
+.dialog-top button { padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--page); color: var(--text); cursor: pointer; }
+.account-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 18px 0 14px; padding: 4px; border-radius: 7px; background: var(--page); }
+.account-tabs button { padding: 9px; border: 0; border-radius: 5px; background: transparent; color: var(--muted); cursor: pointer; }
+.account-tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px #0002; font-weight: 700; }
+.account-panel[hidden], .account-tabs[hidden] { display: none; }
+.profile-name-row { display: flex; align-items: center; gap: 8px; margin: 12px 0; font-weight: 700; }
+.edit-name-button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; }
+.edit-name-form { padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); }
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.account-actions button { min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--page); color: var(--text); cursor: pointer; }
+.account-actions .delete-account-button { border-color: #a92842; color: #a92842; }
+.account-actions button:disabled { opacity: .6; cursor: wait; }
+.edit-name-form[hidden] { display: none; }
+.admin-link[hidden] { display: none; }
+/* Ajustes de cor para a opção de daltonismo no jogo de Sequência. */
+.high-contrast { --text: #fff; --muted: #fff; --line: #fff; --accent: #ffe500; }
+/* Em telas menores, o ranking passa para baixo dos jogos e os controles se compactam. */
+@media (max-width: 1100px), (max-height: 560px) { .home-layout { grid-template-columns: 1fr; } .games-column { order: 0; } .home-layout > .ranking-panel { display: block; order: 1; } }
+@media (max-width: 520px) { header { flex-wrap: wrap; padding: 12px; } header h1 { font-size: 1.5rem; } .home-brand img { width: 32px; height: 32px; } .home-header-actions { width: 100%; justify-content: flex-end; gap: 4px; } main { margin-top: 30px; } .games { gap: 10px; justify-content: space-around; } .font-controls button, .colorblind-button { min-width: 34px; padding: 4px; } .colorblind-button { width: 36px; overflow: hidden; font-size: 0; } .colorblind-button::after { content: "◉"; font-size: 1rem; } .profile-button { width: 36px; } .access-toolbar button { padding: 4px 5px; } }
+</style>
+</head>
+<body>
+<!-- Cabeçalho com a marca e os controles de leitura, cores, tema e conta. -->
+<header>
+  <h1><a class="home-brand" href="index.html"><img src="img/j3pd-icon.svg" alt=""><span>J3PD</span></a></h1>
+  <div class="home-header-actions" aria-label="Acessibilidade e conta">
+    <div class="font-controls"><button id="fontDown" type="button" aria-label="Diminuir tamanho das letras">A−</button><button id="fontUp" type="button" aria-label="Aumentar tamanho das letras">A+</button></div>
+    <button class="colorblind-button" id="colorblindToggle" type="button" aria-pressed="false">Daltonismo</button>
+    <button class="theme-button" type="button" aria-label="Ativar modo noturno" title="Trocar tema">☾</button>
+    <button class="profile-button" id="profileButton" type="button" aria-label="Perfil e login" title="Minha conta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
+  </div>
+</header>
+<main>
+  <!-- O ranking fica ao lado da lista de jogos em telas maiores. -->
+  <div class="home-layout">
+    <aside class="ranking-panel" aria-label="Ranking"><h2>Ranking</h2>
+      <div class="ranking-controls"><select id="rankingGame" aria-label="Jogo do ranking"><option value="tetris">Tetris</option><option value="memory">Memória</option><option value="sequence">Sequência</option></select><select id="rankingPeriod" aria-label="Período do ranking"><option value="weekly">Top 5 da semana</option><option value="alltime">Top 10 geral</option></select></div>
+      <ol class="rank-list" id="rankingList"><li>Carregando ranking…</li></ol><p class="message" id="rankingMessage"></p>
+      <p class="local-ranking-note">Servidor não implementado. As pontuações ficam salvas somente neste navegador.</p>
+    </aside>
+    <section class="games-column">
+      <section class="intro"><h2>Escolha um jogo</h2><p>Um espaço simples para jogar e se divertir. Clique no jogo para começar.</p></section>
+      <section class="games" aria-label="Jogos disponíveis">
+        <a class="game-card" href="tetris/tetris.html" aria-label="Jogar Tetris"><span class="tile-icon" aria-hidden="true"></span><strong>Tetris</strong></a>
+        <a class="game-card" href="jogo-da-memoria/memoria.html" aria-label="Jogar Memória"><span class="tile-icon tile-memory" aria-hidden="true"></span><strong>Memória</strong></a>
+        <a class="game-card" href="sequencia/sequencia.html" aria-label="Jogar Sequência"><span class="tile-icon tile-sequence" aria-hidden="true"></span><strong>Sequência</strong></a>
+        <a class="game-card admin-game-card" id="homeAdminLink" href="admin.html" aria-label="Abrir painel de administração" hidden><span class="admin-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span><strong>Admin</strong></a>
+      </section>
+    </section>
+  </div>
+</main>
+<section class="reserved-area home-reserved-area" aria-label="Espaço reservado para anúncio"></section>
+<!-- Créditos e acesso à apresentação do projeto. -->
+<footer>Feito por Renan, Bryan, Ryan, Matheus e Mariane <a href="sobre.html">Sobre nós</a></footer>
+<!-- Janela de login e cadastro compartilhada com as páginas dos jogos. -->
+<dialog id="accountDialog" class="account-dialog" aria-labelledby="accountTitle"><span id="conta"></span>
+  <div class="dialog-top"><h2 id="accountTitle">Minha conta</h2><form method="dialog"><button aria-label="Fechar">×</button></form></div>
+  <p id="accountStatus">Entre ou crie uma conta para guardar seus recordes.</p>
+  <div class="account-tabs" id="accountTabs" role="tablist" aria-label="Acesso à conta"><button type="button" id="loginTab" role="tab" aria-controls="loginPanel" aria-selected="true">Entrar</button><button type="button" id="registerTab" role="tab" aria-controls="registerPanel" aria-selected="false">Criar conta</button></div>
+  <section class="account-panel" id="loginPanel" role="tabpanel" aria-labelledby="loginTab"><form class="simple-form" id="loginForm"><label>E-mail<input id="loginIdentifier" type="email" autocomplete="email" required></label><label>Senha<div class="password-field"><input id="loginPassword" type="password" maxlength="128" autocomplete="current-password" required><button type="button" data-password-toggle="loginPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></label><button type="submit">Entrar</button><button type="button" id="resetPassword">Recuperar senha</button></form></section>
+  <section class="account-panel" id="registerPanel" role="tabpanel" aria-labelledby="registerTab" hidden><form class="simple-form" id="registerForm"><label>Nome de jogador<input id="registerName" minlength="3" maxlength="20" autocomplete="nickname" required></label><p class="form-hint">Nomes pejorativos não serão aceitos.</p><label>E-mail<input id="registerEmail" type="email" autocomplete="email" required></label><label>Senha<div class="password-field"><input id="registerPassword" type="password" minlength="12" maxlength="128" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{12,}" title="Use no mínimo 12 caracteres, uma letra maiúscula, um número e um caractere especial." autocomplete="new-password" required><button type="button" data-password-toggle="registerPassword" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button></div></label><p class="form-hint">Mínimo de 12 caracteres, uma maiúscula, um número e um símbolo.</p><button type="submit">Criar conta</button></form></section>
+  <a class="admin-link" id="adminLink" href="admin.html" hidden>Administração</a>
+  <section class="account-panel" id="profilePanel" hidden>
+    <p class="profile-name-row"><span id="profileName"></span><button class="edit-name-button" id="editName" type="button" aria-label="Mudar nome" title="Mudar nome">✎</button></p>
+    <form class="simple-form edit-name-form" id="editNameForm" hidden><label for="newDisplayName">Novo nome de jogador<input id="newDisplayName" minlength="3" maxlength="20" autocomplete="nickname" required></label><p class="form-hint">Nomes pejorativos não serão aceitos.</p><div class="account-actions"><button type="submit">Salvar nome</button><button id="cancelEditName" type="button">Cancelar</button></div></form>
+    <div class="account-actions"><button id="signOut" type="button">Sair</button><button class="delete-account-button" id="deleteAccount" type="button">Excluir conta</button></div>
+  </section>
+  <p class="message" id="authMessage" aria-live="polite"></p>
+</dialog>
+<!-- Inicializa preferências, conta, Firebase e dados da página inicial. -->
+<script src="theme.js"></script>
+<script src="account-ui.js?v=password-toggle-20261130"></script>
+<script type="module" src="firebase-client.js?v=account-directory-20261130"></script>
+<script src="moderation.js?v=moderation-terms-20261201"></script>
+<script type="module" src="account.js?v=password-toggle-20261130"></script>
+<script type="module" src="app.js?v=account-directory-20261130"></script>
+</body>
+</html>

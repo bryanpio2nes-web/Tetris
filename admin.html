@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração — J3PD</title>
+  <link rel="icon" href="img/j3pd-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+  <!-- Cabeçalho da área administrativa e atalho para os jogos. -->
+  <button class="theme-button" type="button" aria-label="Ativar modo noturno" title="Trocar tema">☾</button>
+  <header class="admin-header">
+    <a href="index.html">← Voltar aos jogos</a>
+    <h1>Administração</h1>
+    <p>Área exclusiva da equipe do J3PD</p>
+  </header>
+  <!-- Mensagens e lista preenchidas somente após a verificação de permissão. -->
+  <main class="admin-main">
+    <p id="adminStatus" role="status">Verificando acesso…</p>
+    <section id="accountsPanel">
+      <p id="accountsStatus" class="admin-list-status" role="status">Carregando contas…</p>
+      <ul id="accountList" class="admin-account-list" aria-label="Contas cadastradas"></ul>
+    </section>
+    <section id="moderationPanel" class="admin-moderation-panel" aria-labelledby="moderationTitle" hidden>
+      <h2 id="moderationTitle">Nomes proibidos</h2>
+      <p class="admin-list-status">Estes termos não podem ser usados nos nomes de jogador.</p>
+      <ul id="prohibitedTermsList" class="admin-word-list" aria-label="Lista de termos proibidos"></ul>
+    </section>
+  </main>
+  <!-- Inicializa o tema, conecta o Firebase e verifica o acesso administrativo. -->
+  <script src="theme.js"></script>
+  <script src="moderation.js?v=moderation-terms-20261201"></script>
+  <script type="module" src="firebase-client.js?v=account-directory-20261130"></script>
+  <script src="admin.js?v=moderation-terms-20261201"></script>
+</body>
+</html>
